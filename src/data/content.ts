@@ -125,3 +125,32 @@ export const legalLinks: readonly NavLinkItem[] = [
   { label: "Terms of Use", href: "#" },
   { label: "Accessibility Statement", href: "#" },
 ];
+
+export type BenefitIconName = "wallet" | "calendar-check" | "trending-up";
+
+export interface BenefitItem {
+  readonly title: string;
+  readonly description: string;
+  readonly icon: BenefitIconName;
+}
+
+export const benefits: readonly BenefitItem[] = [
+  {
+    title: "Budget Confidence",
+    description:
+      "Detailed estimating, transparent reporting and disciplined change management keep your investment predictable.",
+    icon: "wallet",
+  },
+  {
+    title: "Schedule Visibility",
+    description:
+      "Clear master schedules and regular progress updates, so you always know where your project stands.",
+    icon: "calendar-check",
+  },
+  {
+    title: "Revenue Continuity",
+    description:
+      "Phased construction that keeps residents, guests and tenants in place and income flowing.",
+    icon: "trending-up",
+  },
+];

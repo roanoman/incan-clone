@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Mail, Menu, Phone, X } from "lucide-react";
 import { navItems, siteInfo } from "@/data/content";
 import { cn } from "@/lib/utils";
+import { AppLink } from "@/components/ui/AppLink";
 import { Button } from "@/components/ui/Button";
 
 export function MobileMenu() {
@@ -119,13 +119,13 @@ export function MobileMenu() {
                 if (!hasChildren) {
                   return (
                     <li key={item.label} className="border-b border-line/70 pb-2">
-                      <Link
+                      <AppLink
                         href={item.href}
                         onClick={closeMenu}
                         className="block rounded-brand px-2 py-2.5 text-base font-bold text-ocean transition-colors hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
                       >
                         {item.label}
-                      </Link>
+                      </AppLink>
                     </li>
                   );
                 }
@@ -152,13 +152,13 @@ export function MobileMenu() {
                       <ul className="mt-1 space-y-1 pl-4 pb-2">
                         {item.children.map((child) => (
                           <li key={child.label}>
-                            <Link
+                            <AppLink
                               href={child.href}
                               onClick={closeMenu}
                               className="block rounded-brand px-2 py-2 text-sm font-medium text-text transition-colors hover:bg-cloud hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
                             >
                               {child.label}
-                            </Link>
+                            </AppLink>
                           </li>
                         ))}
                       </ul>

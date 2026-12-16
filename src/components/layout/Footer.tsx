@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Building2, Mail, Phone } from "lucide-react";
 import {
   footerColumns,
@@ -6,6 +5,7 @@ import {
   legalLinks,
   siteInfo,
 } from "@/data/content";
+import { AppLink } from "@/components/ui/AppLink";
 
 async function getCurrentYear(): Promise<number> {
   "use cache";
@@ -19,7 +19,7 @@ export async function Footer() {
     <footer className="bg-footer text-white/75">
       <div className="container-brand grid grid-cols-1 gap-10 py-16 md:grid-cols-2 lg:grid-cols-4">
         <div className="space-y-5">
-          <Link
+          <AppLink
             href="#top"
             className="inline-flex items-center gap-3 rounded-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua focus-visible:ring-offset-2 focus-visible:ring-offset-footer"
           >
@@ -34,7 +34,7 @@ export async function Footer() {
                 PROJECT GROUP
               </span>
             </span>
-          </Link>
+          </AppLink>
 
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold">
             {siteInfo.tagline}
@@ -68,12 +68,12 @@ export async function Footer() {
             <ul className="space-y-2.5 text-sm">
               {column.links.map((link) => (
                 <li key={link.label}>
-                  <Link
+                  <AppLink
                     href={link.href}
                     className="transition-colors hover:text-white focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua"
                   >
                     {link.label}
-                  </Link>
+                  </AppLink>
                 </li>
               ))}
             </ul>
@@ -90,12 +90,12 @@ export async function Footer() {
             <ul className="flex flex-wrap items-center gap-6">
               {legalLinks.map((link) => (
                 <li key={link.label}>
-                  <Link
+                  <AppLink
                     href={link.href}
                     className="transition-colors hover:text-white focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua"
                   >
                     {link.label}
-                  </Link>
+                  </AppLink>
                 </li>
               ))}
             </ul>

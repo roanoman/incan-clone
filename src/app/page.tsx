@@ -1,6 +1,8 @@
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { TopBar } from "@/components/layout/TopBar";
+import { Benefits } from "@/components/sections/Benefits";
+import { Hero } from "@/components/sections/Hero";
 import { cn } from "@/lib/utils";
 
 interface PlaceholderSection {
@@ -11,8 +13,6 @@ interface PlaceholderSection {
 }
 
 const PLACEHOLDER_SECTIONS: readonly PlaceholderSection[] = [
-  { id: "hero", label: "Hero" },
-  { id: "benefits", label: "Benefits" },
   { id: "about", label: "About" },
   { id: "capabilities", label: "Capabilities", surfaceClass: "bg-cloud" },
   {
@@ -35,6 +35,8 @@ export default function HomePage() {
       <TopBar />
       <Navbar />
       <main>
+        <Hero />
+        <Benefits />
         {PLACEHOLDER_SECTIONS.map((section) => (
           <section
             key={section.id}

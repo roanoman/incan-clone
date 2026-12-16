@@ -1,7 +1,7 @@
-import Link from "next/link";
 import type { MouseEventHandler, ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { AppLink } from "./AppLink";
 
 export type ButtonVariant = "primary" | "outline" | "light";
 
@@ -55,14 +55,14 @@ export function Button({
 
   if (href) {
     return (
-      <Link
+      <AppLink
         href={href}
         className={classes}
         onClick={onClick}
         aria-label={ariaLabel}
       >
         {content}
-      </Link>
+      </AppLink>
     );
   }
 

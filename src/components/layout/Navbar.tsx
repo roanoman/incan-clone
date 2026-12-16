@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Building2, ChevronDown } from "lucide-react";
 import { navItems } from "@/data/content";
 import { cn } from "@/lib/utils";
+import { AppLink } from "@/components/ui/AppLink";
 import { Button } from "@/components/ui/Button";
 import { MobileMenu } from "./MobileMenu";
 
@@ -30,7 +30,7 @@ export function Navbar() {
       )}
     >
       <div className="container-brand flex h-20 items-center justify-between gap-6">
-        <Link
+        <AppLink
           href="#top"
           className="inline-flex items-center gap-3 rounded-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2"
         >
@@ -45,7 +45,7 @@ export function Navbar() {
               PROJECT GROUP
             </span>
           </span>
-        </Link>
+        </AppLink>
 
         <nav aria-label="Primary navigation" className="hidden lg:block">
           <ul className="flex items-center gap-7">
@@ -56,12 +56,12 @@ export function Navbar() {
               if (!hasChildren) {
                 return (
                   <li key={item.label}>
-                    <Link
+                    <AppLink
                       href={item.href}
                       className="rounded-sm py-2 text-sm font-semibold text-ocean transition-colors hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2"
                     >
                       {item.label}
-                    </Link>
+                    </AppLink>
                   </li>
                 );
               }
@@ -91,7 +91,7 @@ export function Navbar() {
                     }
                   }}
                 >
-                  <Link
+                  <AppLink
                     href={item.href}
                     aria-expanded={isOpen}
                     aria-haspopup="true"
@@ -105,7 +105,7 @@ export function Navbar() {
                       )}
                       aria-hidden="true"
                     />
-                  </Link>
+                  </AppLink>
 
                   <div
                     className={cn(
@@ -118,13 +118,13 @@ export function Navbar() {
                     <ul className="w-64 rounded-brand border border-line bg-white p-2 shadow-card-lg">
                       {item.children?.map((child) => (
                         <li key={child.label}>
-                          <Link
+                          <AppLink
                             href={child.href}
                             onClick={() => setOpenDropdown(null)}
                             className="block rounded-brand px-3.5 py-2.5 text-sm font-medium text-text transition-colors hover:bg-cloud hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
                           >
                             {child.label}
-                          </Link>
+                          </AppLink>
                         </li>
                       ))}
                     </ul>
