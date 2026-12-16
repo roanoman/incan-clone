@@ -1,0 +1,80 @@
+import Link from "next/link";
+import type { MouseEventHandler, ReactNode } from "react";
+import { ArrowRight } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+export type ButtonVariant = "primary" | "outline" | "light";
+
+export interface ButtonProps {
+  children: ReactNode;
+  variant?: ButtonVariant;
+  href?: string;
+  showArrow?: boolean;
+  className?: string;
+  type?: "button" | "submit" | "reset";
+  disabled?: boolean;
+  onClick?: MouseEventHandler<HTMLButtonElement | HTMLAnchorElement>;
+  ariaLabel?: string;
+}
+
+const variantClasses: Record<ButtonVariant, string> = {
+  primary:
+    "bg-gold text-ink hover:brightness-95 hover:-translate-y-0.5 hover:shadow-card",
+  outline:
+    "border-2 border-teal text-teal hover:bg-teal hover:text-white",
+  light:
+    "border-2 border-white text-white hover:bg-white hover:text-ocean",
+};
+
+const baseClasses =
+  "group inline-flex items-center justify-center gap-2 rounded-brand px-6 py-3.5 text-sm font-bold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50";
+
+export function Button({
+  children,
+  variant = "primary",
+  href,
+  showArrow = false,
+  className,
+  type = "button",
+  disabled = false,
+  onClick,
+  ariaLabel,
+}: ButtonProps) {
+  const classes = cn(baseClasses, variantClasses[variant], className);
+  const content = (
+    <>
+      <span>{children}</span>
+      {showArrow ? (
+        <ArrowRight
+          className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+          aria-hidden="true"
+        />
+      ) : null}
+    </>
+  );
+
+  if (href) {
+    return (
+      <Link
+        href={href}
+        className={classes}
+        onClick={onClick}
+        aria-label={ariaLabel}
+      >
+        {content}
+      </Link>
+    );
+  }
+
+  return (
+    <button
+      type={type}
+      disabled={disabled}
+      className={classes}
+      onClick={onClick}
+      aria-label={ariaLabel}
+    >
+      {content}
+    </button>
+  );
+}
