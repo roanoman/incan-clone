@@ -1,18 +1,15 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { siteInfo } from "@/data/content";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 
+// Reduced motion is handled app-wide by <MotionConfig reducedMotion="user">
+// (see Providers): it skips the scale and slide, keeping only the fade.
+// Always rendering motion elements keeps server and client HTML identical.
 export function HeroBackdrop({ children }: { children: ReactNode }) {
-  const shouldReduceMotion = useReducedMotion();
-
-  if (shouldReduceMotion) {
-    return <div className="absolute inset-0">{children}</div>;
-  }
-
   return (
     <motion.div
       initial={{ scale: 1.08 }}
@@ -47,11 +44,9 @@ const itemVariants = {
 };
 
 export function HeroContent() {
-  const shouldReduceMotion = useReducedMotion();
-
   return (
     <motion.div
-      initial={shouldReduceMotion ? false : "hidden"}
+      initial="hidden"
       animate="visible"
       variants={containerVariants}
       className="max-w-[640px] space-y-6"

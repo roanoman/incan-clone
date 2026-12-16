@@ -14,9 +14,16 @@ const BENEFIT_ICONS: Record<
 
 export function Benefits() {
   return (
-    <section id="benefits" className="relative z-10 pb-6 md:pb-10">
+    <section
+      id="benefits"
+      aria-labelledby="benefits-heading"
+      className="relative z-10 pb-6 md:pb-10"
+    >
       <div className="container-brand">
-        <div className="-mt-12 grid grid-cols-1 divide-y divide-line rounded-brand bg-white shadow-card-lg md:-mt-20 md:grid-cols-3 md:divide-x md:divide-y-0">
+        <h2 id="benefits-heading" className="sr-only">
+          Why owners choose Incan
+        </h2>
+        <div className="-mt-12 grid grid-cols-1 divide-y divide-line rounded-brand bg-white shadow-card-lg md:-mt-20 lg:grid-cols-3 lg:divide-x lg:divide-y-0">
           {benefits.map((benefit, index) => {
             const Icon = BENEFIT_ICONS[benefit.icon];
 

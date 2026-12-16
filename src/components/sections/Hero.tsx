@@ -12,7 +12,8 @@ export function Hero() {
           src="/images/hero.jpg"
           alt="Commercial construction site with structural cranes and steel framing across Southern California"
           fill
-          priority
+          preload
+          fetchPriority="high"
           sizes="100vw"
           className="object-cover object-center"
         />
@@ -20,7 +21,7 @@ export function Hero() {
 
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-linear-to-r from-white/95 from-0% via-white/90 via-60% to-white/75 md:via-white/80 md:via-40% md:to-transparent md:to-75%"
+        className="absolute inset-0 bg-linear-to-r from-white/95 from-0% via-white/90 via-60% to-white/75 lg:via-white/80 lg:via-40% lg:to-transparent lg:to-75%"
       />
 
       <div className="container-brand relative z-10 w-full">
