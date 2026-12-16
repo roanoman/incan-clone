@@ -242,3 +242,159 @@ export const capabilities: readonly CapabilityItem[] = [
     icon: "refresh-ccw",
   },
 ];
+
+export type WhyIconName =
+  | "handshake"
+  | "bar-chart"
+  | "building"
+  | "map-pin"
+  | "shield-check"
+  | "languages";
+
+export interface WhyVisualData {
+  readonly image: string;
+  readonly alt: string;
+  readonly label: string;
+  readonly quote: string;
+}
+
+export interface WhyReasonItem {
+  readonly title: string;
+  readonly description: string;
+  readonly icon: WhyIconName;
+}
+
+export const whyVisual: WhyVisualData = {
+  image: "/images/why.jpg",
+  alt: "Construction project manager and site crew in hard hats reviewing building plans outdoors",
+  label: "Our promise",
+  quote:
+    "Every project planned around your budget, your schedule and your revenue.",
+};
+
+export const whyReasons: readonly WhyReasonItem[] = [
+  {
+    title: "Owner-first partnership",
+    description:
+      "We work as an extension of your team, aligned with your business and investment goals.",
+    icon: "handshake",
+  },
+  {
+    title: "Transparent cost control",
+    description:
+      "Open-book estimating and clear reporting on budget, contingency and changes.",
+    icon: "bar-chart",
+  },
+  {
+    title: "Occupied-property expertise",
+    description:
+      "Experience phasing work around residents, guests and tenants.",
+    icon: "building",
+  },
+  {
+    title: "Local Southern California knowledge",
+    description:
+      "Familiarity with Los Angeles and Orange County jurisdictions and permitting.",
+    icon: "map-pin",
+  },
+  {
+    title: "Safety and quality first",
+    description:
+      "Clean, secure job sites and quality checks at every phase.",
+    icon: "shield-check",
+  },
+  {
+    title: "Bilingual communication",
+    description:
+      "English and Spanish communication with residents, crews and stakeholders.",
+    icon: "languages",
+  },
+];
+
+export interface MarketItem {
+  readonly title: string;
+  readonly description: string;
+  readonly image: string;
+  readonly alt: string;
+}
+
+export const markets: readonly MarketItem[] = [
+  {
+    title: "Multifamily",
+    description:
+      "Apartment renovations, unit turns and ground-up communities that protect occupancy and rents.",
+    image: "/images/market-multifamily.jpg",
+    alt: "Contemporary multi-story apartment community exterior featuring private balconies",
+  },
+  {
+    title: "Hospitality",
+    description:
+      "Hotel renovations and repositioning phased to keep rooms available and guests comfortable.",
+    image: "/images/market-hospitality.jpg",
+    alt: "Illuminated boutique hotel exterior and pool courtyard at dusk",
+  },
+  {
+    title: "Commercial",
+    description:
+      "Office, retail and commercial property improvements that help owners lease and retain tenants.",
+    image: "/images/market-commercial.jpg",
+    alt: "Modern glass-and-steel commercial office towers in a business district",
+  },
+  {
+    title: "Education & Institutional",
+    description:
+      "Learning, civic and community facilities built safely around students, staff and the public.",
+    image: "/images/market-education.jpg",
+    alt: "Brick and limestone educational campus building overlooking a landscaped green quad",
+  },
+  {
+    title: "Industrial & Mixed-Use",
+    description:
+      "Warehouse, flex and mixed-use projects that combine operational efficiency with long-term value.",
+    image: "/images/market-industrial.jpg",
+    alt: "High-bay industrial warehouse interior with exposed steel trusses and racking systems",
+  },
+  {
+    title: "Residential Development",
+    description:
+      "New homes, ADUs and small residential developments for investors and developers.",
+    image: "/images/market-residential.jpg",
+    alt: "Newly built Southern California modern residential home with clean stucco lines and glass sliders",
+  },
+];
+
+export interface FeaturedProjectItem {
+  readonly title: string;
+  readonly market: string;
+  readonly service: string;
+  readonly location: string;
+  readonly image: string;
+  readonly alt: string;
+}
+
+export const featuredProjects: readonly FeaturedProjectItem[] = [
+  {
+    title: "Boutique Hotel Guestroom Renovation",
+    market: "Hospitality",
+    service: "Renovation & Modernization",
+    location: "Los Angeles, CA",
+    image: "/images/project-hotel.jpg",
+    alt: "Renovated boutique hotel guestroom with custom slatted wood headboard and warm bedside lighting",
+  },
+  {
+    title: "Apartment Community Repositioning",
+    market: "Multifamily",
+    service: "Renovation & Modernization",
+    location: "Orange County, CA",
+    image: "/images/project-apartments.jpg",
+    alt: "Repositioned brick multifamily apartment community exterior with updated balconies and landscaping",
+  },
+  {
+    title: "Warehouse to Creative Office Conversion",
+    market: "Industrial & Mixed-Use",
+    service: "Adaptive Reuse",
+    location: "Los Angeles, CA",
+    image: "/images/project-warehouse-office.jpg",
+    alt: "Converted industrial warehouse creative office with exposed concrete ceiling, steel beams and conference table",
+  },
+];

@@ -5,25 +5,18 @@ import { About } from "@/components/sections/About";
 import { Benefits } from "@/components/sections/Benefits";
 import { Capabilities } from "@/components/sections/Capabilities";
 import { Hero } from "@/components/sections/Hero";
+import { Markets } from "@/components/sections/Markets";
+import { Projects } from "@/components/sections/Projects";
+import { Why } from "@/components/sections/Why";
 import { cn } from "@/lib/utils";
 
 interface PlaceholderSection {
   readonly id: string;
   readonly label: string;
   readonly surfaceClass?: string;
-  readonly headingClass?: string;
 }
 
 const PLACEHOLDER_SECTIONS: readonly PlaceholderSection[] = [
-  {
-    id: "promise",
-    label: "Promise",
-    surfaceClass: "bg-ocean text-white",
-    headingClass: "text-white",
-  },
-  { id: "why", label: "Why", surfaceClass: "bg-cloud" },
-  { id: "markets", label: "Markets" },
-  { id: "projects", label: "Projects", surfaceClass: "bg-cloud" },
   { id: "process", label: "Process" },
   { id: "licenses", label: "Licenses", surfaceClass: "bg-cloud" },
   { id: "contact", label: "Contact" },
@@ -39,6 +32,9 @@ export default function HomePage() {
         <Benefits />
         <About />
         <Capabilities />
+        <Why />
+        <Markets />
+        <Projects />
         {PLACEHOLDER_SECTIONS.map((section) => (
           <section
             key={section.id}
@@ -46,9 +42,7 @@ export default function HomePage() {
             className={cn("section-pad", section.surfaceClass)}
           >
             <div className="container-brand">
-              <h2 className={cn("text-2xl", section.headingClass)}>
-                {section.label}
-              </h2>
+              <h2 className="text-2xl">{section.label}</h2>
             </div>
           </section>
         ))}
