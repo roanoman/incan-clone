@@ -44,6 +44,7 @@ export function Cta() {
               href={siteInfo.phoneHref}
               variant="outline"
               leftIcon={<Phone className="h-4 w-4" aria-hidden="true" />}
+              className="bg-white/90"
             >
               {siteInfo.phone}
             </Button>

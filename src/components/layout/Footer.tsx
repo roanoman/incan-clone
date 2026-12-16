@@ -2,7 +2,7 @@ import { Building2, Clock, Mail, MapPin, Phone } from "lucide-react";
 import {
   footerColumns,
   footerDescription,
-  legalLinks,
+  legalItems,
   siteInfo,
 } from "@/data/content";
 import { AppLink } from "@/components/ui/AppLink";
@@ -123,20 +123,11 @@ export async function Footer() {
           <p>
             &copy; {currentYear} {siteInfo.name}. All rights reserved.
           </p>
-          <nav aria-label="Legal links">
-            <ul className="flex flex-wrap items-center gap-6">
-              {legalLinks.map((link) => (
-                <li key={link.label}>
-                  <AppLink
-                    href={link.href}
-                    className="transition-colors hover:text-white focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua"
-                  >
-                    {link.label}
-                  </AppLink>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <ul className="flex flex-wrap items-center gap-6">
+            {legalItems.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
         </div>
       </div>
     </footer>

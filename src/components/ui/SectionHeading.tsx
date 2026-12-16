@@ -25,7 +25,7 @@ export function SectionHeading({
     <div
       className={cn(
         "space-y-4",
-        isCentered ? "mx-auto max-w-2xl text-center" : "max-w-2xl text-left",
+        isCentered ? "mx-auto text-center" : "max-w-2xl text-left",
         className,
       )}
     >
@@ -46,6 +46,7 @@ export function SectionHeading({
         <p
           className={cn(
             "text-base leading-relaxed",
+            isCentered && "mx-auto max-w-[680px]",
             light ? "text-white/80" : "text-muted",
           )}
         >

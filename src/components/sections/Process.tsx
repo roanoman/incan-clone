@@ -15,7 +15,7 @@ export function Process() {
             eyebrow="Our Construction Process"
             title="A clear path from first conversation to final turnover"
             description="Six defined stages give every owner visibility into what is happening, what comes next and how decisions affect cost and schedule."
-            className="mb-12 max-w-[680px]"
+            className="mb-12"
           />
         </FadeIn>
 

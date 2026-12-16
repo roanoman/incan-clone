@@ -130,10 +130,10 @@ export const footerColumns: readonly FooterColumn[] = [
 export const footerDescription =
   "Construction, renovation and design-build services for commercial property owners, hotel owners, apartment owners, investors and developers across Southern California.";
 
-export const legalLinks: readonly NavLinkItem[] = [
-  { label: "Privacy Policy", href: "#" },
-  { label: "Terms of Use", href: "#" },
-  { label: "Accessibility Statement", href: "#" },
+export const legalItems: readonly string[] = [
+  "Privacy Policy",
+  "Terms of Use",
+  "Accessibility Statement",
 ];
 
 export type BenefitIconName = "wallet" | "calendar-check" | "trending-up";
