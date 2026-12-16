@@ -1,1 +1,68 @@
 @import "tailwindcss";
+
+@theme {
+  --color-teal: #087F8C;
+  --color-ocean: #164A58;
+  --color-gold: #E9AA39;
+  --color-aqua: #70C9D1;
+  --color-cloud: #F2F7F7;
+  --color-ink: #10262D;
+  --color-text: #3F5258;
+  --color-muted: #6C7F84;
+  --color-line: #DFE8E9;
+  --color-footer: #0E3440;
+
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --radius-brand: 6px;
+  --shadow-card: 0 10px 30px rgba(22, 74, 88, 0.1);
+  --shadow-card-lg: 0 24px 60px rgba(22, 74, 88, 0.16);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white font-sans text-text antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-extrabold text-ocean leading-[1.15];
+  }
+
+  ::selection {
+    @apply bg-teal text-white;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility container-brand {
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+@utility section-pad {
+  padding-block: 56px;
+
+  @media (min-width: 768px) {
+    padding-block: 84px;
+  }
+}
