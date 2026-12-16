@@ -154,3 +154,91 @@ export const benefits: readonly BenefitItem[] = [
     icon: "trending-up",
   },
 ];
+
+export interface AboutVisualData {
+  readonly image: string;
+  readonly alt: string;
+  readonly badgeEyebrow: string;
+  readonly badgeTitle: string;
+}
+
+export const aboutVisual: AboutVisualData = {
+  image: "/images/about.jpg",
+  alt: "Multi-story concrete building frame under construction with scaffolding netting and tower cranes",
+  badgeEyebrow: "Southern California",
+  badgeTitle: "Los Angeles & Orange County",
+};
+
+export const aboutChecklist: readonly string[] = [
+  "Commercial & hospitality",
+  "Multifamily & residential",
+  "Occupied-building renovations",
+  "Design-build delivery",
+];
+
+export type CapabilityIconName =
+  | "clipboard-list"
+  | "hard-hat"
+  | "hammer"
+  | "pencil-ruler"
+  | "layout-panel-left"
+  | "refresh-ccw";
+
+export interface CapabilityItem {
+  readonly title: string;
+  readonly description: string;
+  readonly image: string;
+  readonly alt: string;
+  readonly icon: CapabilityIconName;
+}
+
+export const capabilities: readonly CapabilityItem[] = [
+  {
+    title: "Preconstruction",
+    description:
+      "Budgets, schedules and constructability reviews that set the project up to succeed before work begins.",
+    image: "/images/cap-preconstruction.jpg",
+    alt: "Estimator marking up rolled architectural blueprints with a scale ruler on a planning table",
+    icon: "clipboard-list",
+  },
+  {
+    title: "General Contracting",
+    description:
+      "Full-service construction management with disciplined cost control, safety and quality oversight.",
+    image: "/images/cap-general-contracting.jpg",
+    alt: "Construction crew in hard hats and high-visibility vests working on concrete and steel rebar framing",
+    icon: "hard-hat",
+  },
+  {
+    title: "Renovation & Modernization",
+    description:
+      "Upgrades that extend building life, improve performance and raise property value — often while occupied.",
+    image: "/images/cap-renovation.jpg",
+    alt: "Modernized contemporary interior featuring concrete architectural walls, steel stairs and custom millwork",
+    icon: "hammer",
+  },
+  {
+    title: "Design-Build",
+    description:
+      "One integrated team for design and construction, with a single point of accountability.",
+    image: "/images/cap-design-build.jpg",
+    alt: "Architects and engineers reviewing detailed technical building drawings together at a studio table",
+    icon: "pencil-ruler",
+  },
+  {
+    title: "Interior Construction & Tenant Improvements",
+    description:
+      "Office, retail and hospitality interiors built to schedule so tenants can move in and start operating.",
+    image: "/images/cap-interiors.jpg",
+    alt: "Finished commercial office interior corridor with glass partitions, recessed lighting and lounge seating",
+    icon: "layout-panel-left",
+  },
+  {
+    title: "Adaptive Reuse",
+    description:
+      "Converting underused buildings into housing, hospitality and mixed-use assets with new life.",
+    image: "/images/cap-adaptive-reuse.jpg",
+    alt: "Historic brick industrial warehouse adaptively converted with a modern steel-and-glass upper addition",
+    icon: "refresh-ccw",
+  },
+];

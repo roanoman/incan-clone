@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { AppLink } from "./AppLink";
 
-export type ButtonVariant = "primary" | "outline" | "light";
+export type ButtonVariant = "primary" | "outline" | "light" | "teal";
 
 export interface ButtonProps {
   children: ReactNode;
@@ -20,6 +20,8 @@ export interface ButtonProps {
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
     "bg-gold text-ink hover:brightness-95 hover:-translate-y-0.5 hover:shadow-card",
+  teal:
+    "bg-teal text-white hover:bg-ocean",
   outline:
     "border-2 border-teal text-teal hover:bg-teal hover:text-white",
   light:
