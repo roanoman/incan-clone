@@ -1,4 +1,4 @@
-import { Building2, Mail, Phone } from "lucide-react";
+import { Building2, Clock, Mail, MapPin, Phone } from "lucide-react";
 import {
   footerColumns,
   footerDescription,
@@ -17,7 +17,7 @@ export async function Footer() {
 
   return (
     <footer className="bg-footer text-white/75">
-      <div className="container-brand grid grid-cols-1 gap-10 py-16 md:grid-cols-2 lg:grid-cols-4">
+      <div className="container-brand grid grid-cols-1 gap-10 py-16 md:grid-cols-2 lg:grid-cols-[1.35fr_0.95fr_0.95fr_0.7fr_1.35fr] lg:gap-6 xl:gap-9">
         <div className="space-y-5">
           <AppLink
             href="#top"
@@ -41,23 +41,6 @@ export async function Footer() {
           </p>
 
           <p className="text-sm leading-relaxed">{footerDescription}</p>
-
-          <div className="space-y-2 pt-1 text-sm">
-            <a
-              href={siteInfo.phoneHref}
-              className="flex items-center gap-2 transition-colors hover:text-white focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua"
-            >
-              <Phone className="h-4 w-4 text-aqua" aria-hidden="true" />
-              <span>{siteInfo.phone}</span>
-            </a>
-            <a
-              href={siteInfo.emailHref}
-              className="flex items-center gap-2 transition-colors hover:text-white focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua"
-            >
-              <Mail className="h-4 w-4 text-aqua" aria-hidden="true" />
-              <span>{siteInfo.email}</span>
-            </a>
-          </div>
         </div>
 
         {footerColumns.map((column) => (
@@ -79,6 +62,60 @@ export async function Footer() {
             </ul>
           </div>
         ))}
+
+        <div className="space-y-4">
+          <h2 className="text-sm font-bold uppercase tracking-wider text-white">
+            Contact
+          </h2>
+
+          <address className="not-italic space-y-3 text-sm text-white/75">
+            <div className="flex items-start gap-2.5">
+              <MapPin
+                className="mt-0.5 h-4 w-4 shrink-0 text-gold"
+                aria-hidden="true"
+              />
+              <span>
+                {siteInfo.addressLine1}
+                <br />
+                {siteInfo.addressLine2}
+              </span>
+            </div>
+
+            <a
+              href={siteInfo.phoneHref}
+              className="flex items-center gap-2.5 transition-colors hover:text-white focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua"
+            >
+              <Phone
+                className="h-4 w-4 shrink-0 text-gold"
+                aria-hidden="true"
+              />
+              <span>{siteInfo.phone}</span>
+            </a>
+
+            <a
+              href={siteInfo.emailHref}
+              className="flex items-center gap-2.5 break-words transition-colors hover:text-white focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua lg:text-[13px] xl:text-sm"
+            >
+              <Mail
+                className="h-4 w-4 shrink-0 text-gold"
+                aria-hidden="true"
+              />
+              <span>{siteInfo.email}</span>
+            </a>
+
+            <div className="flex items-start gap-2.5">
+              <Clock
+                className="mt-0.5 h-4 w-4 shrink-0 text-gold"
+                aria-hidden="true"
+              />
+              <span>
+                {siteInfo.hoursWeekday}
+                <br />
+                {siteInfo.hoursSaturday}
+              </span>
+            </div>
+          </address>
+        </div>
       </div>
 
       <div className="border-t border-white/10">

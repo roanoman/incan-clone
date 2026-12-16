@@ -9,6 +9,7 @@ export interface ButtonProps {
   children: ReactNode;
   variant?: ButtonVariant;
   href?: string;
+  leftIcon?: ReactNode;
   showArrow?: boolean;
   className?: string;
   type?: "button" | "submit" | "reset";
@@ -35,6 +36,7 @@ export function Button({
   children,
   variant = "primary",
   href,
+  leftIcon,
   showArrow = false,
   className,
   type = "button",
@@ -45,6 +47,7 @@ export function Button({
   const classes = cn(baseClasses, variantClasses[variant], className);
   const content = (
     <>
+      {leftIcon}
       <span>{children}</span>
       {showArrow ? (
         <ArrowRight

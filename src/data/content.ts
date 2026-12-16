@@ -4,6 +4,11 @@ export interface SiteInfo {
   readonly phoneHref: string;
   readonly email: string;
   readonly emailHref: string;
+  readonly inquiryHref: string;
+  readonly addressLine1: string;
+  readonly addressLine2: string;
+  readonly hoursWeekday: string;
+  readonly hoursSaturday: string;
   readonly region: string;
   readonly badge: string;
   readonly tagline: string;
@@ -31,6 +36,11 @@ export const siteInfo: SiteInfo = {
   phoneHref: "tel:+16262400699",
   email: "incan@incanprojectgroup.com",
   emailHref: "mailto:incan@incanprojectgroup.com",
+  inquiryHref: "mailto:incan@incanprojectgroup.com?subject=Project%20Inquiry",
+  addressLine1: "790 E Colorado Blvd",
+  addressLine2: "Pasadena, CA 91101",
+  hoursWeekday: "Mon–Fri 9am–6pm",
+  hoursSaturday: "Sat 9am–2pm",
   region: "Serving Los Angeles & Orange County",
   badge: "Certified Minority Business Enterprise",
   tagline: "Designed with Intelligence. Built to Endure.",
@@ -398,3 +408,119 @@ export const featuredProjects: readonly FeaturedProjectItem[] = [
     alt: "Converted industrial warehouse creative office with exposed concrete ceiling, steel beams and conference table",
   },
 ];
+
+export type ProcessIconName =
+  | "search"
+  | "calculator"
+  | "pencil-ruler"
+  | "truck"
+  | "hard-hat"
+  | "flag";
+
+export interface ProcessStepItem {
+  readonly number: string;
+  readonly title: string;
+  readonly description: string;
+  readonly icon: ProcessIconName;
+}
+
+export const processSteps: readonly ProcessStepItem[] = [
+  {
+    number: "01",
+    title: "Discovery",
+    description:
+      "We learn your property, goals, budget and timeline, and visit the site.",
+    icon: "search",
+  },
+  {
+    number: "02",
+    title: "Preconstruction",
+    description:
+      "Estimates, schedules and constructability reviews build cost and schedule confidence.",
+    icon: "calculator",
+  },
+  {
+    number: "03",
+    title: "Design Coordination",
+    description:
+      "We coordinate architects, engineers and consultants so drawings are buildable and permit-ready.",
+    icon: "pencil-ruler",
+  },
+  {
+    number: "04",
+    title: "Mobilization",
+    description:
+      "Trade partners, materials, logistics and safety plans are in place before work begins.",
+    icon: "truck",
+  },
+  {
+    number: "05",
+    title: "Construction",
+    description:
+      "Disciplined field management, quality checks and regular owner reporting.",
+    icon: "hard-hat",
+  },
+  {
+    number: "06",
+    title: "Completion",
+    description:
+      "Final inspections, punch list, closeout documents and a smooth turnover.",
+    icon: "flag",
+  },
+];
+
+export type CredentialIconName =
+  | "badge-check"
+  | "file-badge"
+  | "shield-check"
+  | "hard-hat";
+
+export interface CredentialItem {
+  readonly title: string;
+  readonly description: string;
+  readonly icon: CredentialIconName;
+}
+
+export const credentials: readonly CredentialItem[] = [
+  {
+    title: "Certified Minority Business Enterprise",
+    description:
+      "Nationally certified through the Southern California Minority Supplier Development Council.",
+    icon: "badge-check",
+  },
+  {
+    title: "California Contractor License",
+    description:
+      "CSLB license classification and number provided by Incan.",
+    icon: "file-badge",
+  },
+  {
+    title: "Insurance & Bonding",
+    description:
+      "General liability, workers' compensation and bonding details provided by Incan.",
+    icon: "shield-check",
+  },
+  {
+    title: "Safety Program",
+    description:
+      "Company safety program, training and certifications provided by Incan.",
+    icon: "hard-hat",
+  },
+];
+
+export interface CtaData {
+  readonly eyebrow: string;
+  readonly title: string;
+  readonly description: string;
+  readonly image: string;
+  readonly alt: string;
+}
+
+export const ctaData: CtaData = {
+  eyebrow: "Start the Conversation",
+  title: "Planning a renovation, repositioning or new build?",
+  description:
+    "Tell us about your property, goals and timeline. Our team will follow up to schedule a project conversation.",
+  image: "/images/cta.jpg",
+  alt: "Multi-story commercial building under construction with tower cranes against the sky",
+};
