@@ -29,7 +29,7 @@ const variantClasses: Record<ButtonVariant, string> = {
 };
 
 const baseClasses =
-  "group inline-flex items-center justify-center gap-2 rounded-brand px-6 py-3.5 text-sm font-bold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50";
+  "group inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-brand border-2 border-transparent px-[26px] py-3.5 text-[0.95rem] leading-[1.2] font-bold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50";
 
 export function Button({
   children,

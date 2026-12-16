@@ -36,7 +36,7 @@ export function SectionHeading({
       ) : null}
       <h2
         className={cn(
-          "text-3xl sm:text-4xl",
+          "text-[clamp(1.8rem,3vw,2.6rem)]",
           light && "text-white",
         )}
       >

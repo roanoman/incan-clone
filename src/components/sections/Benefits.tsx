@@ -33,7 +33,7 @@ export function Benefits() {
                   <div className="flex h-14 w-14 items-center justify-center rounded-full bg-teal/10 text-teal transition-colors duration-300 group-hover:bg-teal group-hover:text-white">
                     <Icon className="h-6 w-6" aria-hidden="true" />
                   </div>
-                  <h3 className="text-[1.25rem] font-extrabold text-ocean transition-colors duration-300 group-hover:text-teal">
+                  <h3 className="text-[1.25rem] text-ocean transition-colors duration-300 group-hover:text-teal">
                     {benefit.title}
                   </h3>
                   <p className="text-base leading-relaxed text-text">

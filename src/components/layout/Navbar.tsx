@@ -137,7 +137,7 @@ export function Navbar() {
 
         <div className="flex items-center gap-3">
           <div className="hidden lg:block">
-            <Button href="#contact" variant="primary">
+            <Button href="#contact" variant="primary" className="px-5 py-3" showArrow>
               Discuss Your Project
             </Button>
           </div>

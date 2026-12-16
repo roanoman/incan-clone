@@ -58,7 +58,7 @@ export function CapabilityCard({ capability, index }: CapabilityCardProps) {
         </div>
 
         <div className="flex flex-1 flex-col px-7 pt-[42px] pb-7">
-          <h3 className="text-[1.2rem] font-extrabold text-ocean">
+          <h3 className="text-[1.2rem] text-ocean">
             {capability.title}
           </h3>
           <p className="mt-2 mb-[18px] flex-1 text-[0.96rem] leading-relaxed text-text">
