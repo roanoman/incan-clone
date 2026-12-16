@@ -34,7 +34,7 @@ export default function HomePage() {
     <>
       <TopBar />
       <Navbar />
-      <main id="top">
+      <main>
         {PLACEHOLDER_SECTIONS.map((section) => (
           <section
             key={section.id}

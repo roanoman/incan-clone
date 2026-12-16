@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 
 export interface FadeInProps {
@@ -10,13 +10,13 @@ export interface FadeInProps {
   className?: string;
 }
 
+/**
+ * Fades content up into view once. Reduced-motion users are handled by
+ * <MotionConfig reducedMotion="user"> in Providers: the slide is skipped
+ * and only the opacity fade runs. Always rendering motion.div keeps the
+ * server HTML and the first client render identical (no hydration mismatch).
+ */
 export function FadeIn({ children, delay = 0, className }: FadeInProps) {
-  const shouldReduceMotion = useReducedMotion();
-
-  if (shouldReduceMotion) {
-    return <div className={cn(className)}>{children}</div>;
-  }
-
   return (
     <motion.div
       initial={{ opacity: 0, y: 24 }}

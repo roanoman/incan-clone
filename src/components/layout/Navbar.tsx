@@ -80,6 +80,13 @@ export function Navbar() {
                   }}
                   onKeyDown={(event) => {
                     if (event.key === "Escape") {
+                      // Return focus to the parent link before hiding the
+                      // panel, so keyboard users don't lose their place.
+                      // (The focus event re-opens the menu; the close below
+                      // runs after it and wins.)
+                      event.currentTarget
+                        .querySelector<HTMLAnchorElement>(":scope > a")
+                        ?.focus();
                       setOpenDropdown(null);
                     }
                   }}

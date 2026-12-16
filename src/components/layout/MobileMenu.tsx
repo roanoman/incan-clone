@@ -75,7 +75,7 @@ export function MobileMenu() {
             ? "pointer-events-auto opacity-100"
             : "pointer-events-none opacity-0",
         )}
-        aria-hidden={!isOpen}
+        inert={!isOpen}
       >
         <div
           className="fixed inset-0 bg-ink/50 backdrop-blur-[2px]"
